@@ -195,6 +195,10 @@ O Apache Kafka é o componente responsável por desacoplar as etapas do pipeline
 
 Em vez de o `ingestion-service` chamar diretamente o `extraction-service`, e este chamar diretamente o `indexing-service`, cada serviço publica eventos em tópicos específicos. Os consumidores leem esses tópicos conforme sua responsabilidade e avançam o processamento de forma independente.
 
+<p align="center">
+  <img src="./docs/imagens/diagramas/Screenshot from 2026-11-28 05-14-21.png">
+</p>
+
 Essa estratégia oferece três benefícios principais:
 
 - **Desacoplamento temporal:** o produtor não precisa esperar a conclusão do consumidor.
@@ -300,7 +304,7 @@ Quando o conteúdo apresenta alta complexidade como diagramas pouco legíveis, f
 O uso do LLM não substitui o processamento determinístico do pipeline. Ele atua como apoio para interpretação de conteúdos complexos, sempre preservando rastreabilidade, validação e possibilidade de revisão humana.
 
 <p align="center">
-  <img src="./docs/imagens/diagramas/extraction.png">
+  <img src="./docs/imagens/diagramas/Screenshot from 2026-11-28 06-30-15.png">
 </p>
 
 > **Anexo:** [Extração e estruturação](./services/extraction-service/README.md)
@@ -491,10 +495,6 @@ A estrutura de contêineres do AcademicPass segue os seguintes princípios:
 
 Cada contêiner deve ter uma única preocupação bem definida. Essa separação facilita escalabilidade horizontal, depuração, manutenção e reutilização dos componentes.
 
-<p align="center">
-  <img src="./docs/imagens/diagramas/observability.png">
-</p>
-
 ### Health Checks e Ordem de Inicialização
 
 Health checks definem quando um contêiner deve ser considerado saudável, e não apenas quando seu processo foi iniciado. No Docker Compose, é possível definir comando, intervalo, timeout, período inicial e número de tentativas para cada serviço.
@@ -549,7 +549,7 @@ Essa preparação amplia as possibilidades de implantação da plataforma sem su
 
 > **Anexo:** [CI/CD e esteira de entrega](./docs/ci-cd/overview.md)
 
-# 📈 Observabilidade e Validação Operacional
+# 📈 Observabilidade
 
 A observabilidade da plataforma é construída para permitir acompanhar não apenas se os serviços estão disponíveis, mas também como o pipeline está se comportando em cada etapa.
 
@@ -576,26 +576,7 @@ Cada microsserviço expõe health checks que permitem verificar sua disponibilid
 
 Um health check deve refletir não apenas se o processo está em execução, mas também se o serviço consegue acessar seus componentes essenciais, como Kafka, Elasticsearch, Redis, MinIO ou LDAP.
 
-### Logs estruturados
-
-Os logs são estruturados para permitir busca, filtragem e correlação entre serviços.
-
-Cada registro operacional deve incluir, quando aplicável:
-
-- Serviço responsável;
-- Nível de log;
-- Timestamp;
-- `correlation_id`;
-- Identificador do documento ou questão;
-- Etapa do pipeline;
-- Mensagem técnica;
-- Contexto de erro, quando aplicável.
-
 Dessa forma, é possível acompanhar a jornada de um documento desde a ingestão até a indexação, identificando onde ocorreram falhas ou gargalos.
-
-<p align="center">
-  <img src="./docs/imagens/diagramas/observability.png">
-</p>
 
 > **Anexo:** [Observabilidade e monitoramento](./docs/observability/overview.md)
 
@@ -634,7 +615,9 @@ A validação do AcademicPass não se limita ao teste unitário de funções iso
 
 # Conclusão
 
-Será escrita no final.
+O AcademicPass demonstra a aplicação de conceitos de Big Data e sistemas distribuídos no processamento e na organização de documentos do ENADE. A plataforma reúne tecnologias de mensageria, processamento de documentos, indexação e recuperação de informações, oferecendo uma base para pesquisas acadêmicas mais estruturadas e interdisciplinares.
+
+O projeto também evidencia os desafios de integrar diferentes serviços, lidar com documentos heterogêneos e construir uma arquitetura escalável e modular
 
 ---
 
