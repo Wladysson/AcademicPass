@@ -145,14 +145,7 @@ cada camada tem suas imagens e explicaçao em suas devidas configurações.
 
 # Backend e Pontos de Estrutura
 
->**PARTE A SER TRATADA AQ**
-
 O AcademicPass implementa uma arquitetura orientada a eventos, na qual cada etapa do ciclo de vida do documento possui um serviço especializado, um contrato de entrada e saída e uma responsabilidade técnica bem delimitada.
-
-A plataforma não trata o PDF apenas como um arquivo a ser armazenado. Cada documento é conduzido por um pipeline de transformação progressiva: ele é descoberto, validado, persistido, processado, estruturado, indexado e disponibilizado para consulta. Essa separação permite que cada camada evolua de forma independente, seja reprocessada sem impactar as demais e seja observada de maneira isolada.
-
-
-Cada etapa é desacoplada por meio do Apache Kafka, que atua como backbone de mensageria da plataforma. Dessa forma, a indisponibilidade temporária de um consumidor não interrompe a produção de eventos, permitindo que o pipeline continue operando e que os dados sejam processados posteriormente.
 
 ---
 
@@ -167,6 +160,10 @@ Esse serviço recebe documentos como provas, gabaritos e diretrizes, aplica vali
 ### Persistência no MinIO
 
 Após a validação, o PDF original é persistido no MinIO, que atua como camada de object storage da plataforma.
+
+<p align="center">
+  <img src="./docs/imagens/diagramas/minio.png">
+</p>
 
 O MinIO é utilizado como fonte de verdade dos artefatos brutos. Isso significa que o arquivo original permanece disponível mesmo após o processamento, permitindo reprocessamento, auditoria, recuperação e evolução das estratégias de extração sem depender exclusivamente do conteúdo estruturado gerado anteriormente.
 
@@ -188,10 +185,6 @@ O evento não transporta o conteúdo binário do PDF. Em vez disso, ele carrega 
 
 Essa decisão reduz o volume trafegado no Kafka, evita duplicação do arquivo em diferentes componentes e mantém o MinIO como fonte autoritativa do documento original.
 
-<p align="center">
-  <img src="./docs/imagens/diagramas/ingestion.png">
-</p>
-
 > **Anexo:** [Ingestão e MinIO](./services/ingestion-service/README.md)
 
 ---
@@ -202,11 +195,21 @@ O Apache Kafka é o componente responsável por desacoplar as etapas do pipeline
 
 Em vez de o `ingestion-service` chamar diretamente o `extraction-service`, e este chamar diretamente o `indexing-service`, cada serviço publica eventos em tópicos específicos. Os consumidores leem esses tópicos conforme sua responsabilidade e avançam o processamento de forma independente.
 
+<p align="center">
+  <img src="./docs/imagens/diagramas/Screenshot from 2026-11-28 05-14-21.png">
+</p>
+
 Essa estratégia oferece três benefícios principais:
 
 - **Desacoplamento temporal:** o produtor não precisa esperar a conclusão do consumidor.
 - **Tolerância a falhas:** se um consumidor estiver indisponível, os eventos permanecem no tópico.
 - **Escalabilidade:** consumidores podem ser replicados para aumentar a capacidade de processamento.
+
+### Teste Kafka Group
+
+<p align="center">
+  <img src="./docs/imagens/test/kfka1.png">
+</p>
 
 ### Organização dos tópicos
 
@@ -221,6 +224,12 @@ Os tópicos são organizados por domínio e finalidade, permitindo separar event
 | `simulados.completed` | Serviço de processamento | `simulado-service` | Informa a conclusão e a localização do artefato. |
 | `processing.failed` | Consumidores do pipeline | DLQ / monitoramento | Registra falhas não recuperáveis ou esgotadas após retries. |
 
+### Teste Kafka Broker
+
+<p align="center">
+  <img src="./docs/imagens/test/kafka2.png">
+</p>
+
 ### Semântica de entrega e idempotência
 
 O pipeline adota entrega **at-least-once**, garantindo que um evento publicado no Kafka seja processado pelo consumidor. Como consequência, o mesmo evento pode ser entregue mais de uma vez em cenários de reinício, falha de rede ou reprocessamento.
@@ -231,13 +240,13 @@ No `indexing-service`, por exemplo, o processamento repetido de um mesmo evento 
 
 ### Reprocessamento e DLQ
 
-Eventos que falham temporariamente podem ser reprocessados por meio de retries controlados. Já eventos que apresentam falha definitiva — como PDF corrompido, formato inválido ou inconsistência estrutural — são encaminhados para uma Dead Letter Queue (DLQ).
-
-A DLQ permite que a equipe analise a causa da falha sem comprometer o avanço do pipeline. Dessa forma, mensagens problemáticas não bloqueiam o consumo das demais mensagens válidas.
+Eventos que falham temporariamente podem ser reprocessados por meio de retries controlados. Já eventos que apresentam falha definitiva como PDF corrompido, formato inválido ou inconsistência estrutural são encaminhados para uma Dead Letter Queue (DLQ).
 
 <p align="center">
-  <img src="./docs/imagens/diagramas/kafka-flow.png">
+  <img src="./docs/imagens/diagramas/dlq.png">
 </p>
+
+A DLQ permite que a equipe analise a causa da falha sem comprometer o avanço do pipeline. Dessa forma, mensagens problemáticas não bloqueiam o consumo das demais mensagens válidas.
 
 > **Anexo:** [Mensageria e Kafka](./docs/messaging/overview.md)
 
@@ -295,7 +304,7 @@ Quando o conteúdo apresenta alta complexidade como diagramas pouco legíveis, f
 O uso do LLM não substitui o processamento determinístico do pipeline. Ele atua como apoio para interpretação de conteúdos complexos, sempre preservando rastreabilidade, validação e possibilidade de revisão humana.
 
 <p align="center">
-  <img src="./docs/imagens/diagramas/extraction.png">
+  <img src="./docs/imagens/diagramas/Screenshot from 2026-11-28 06-30-15.png">
 </p>
 
 > **Anexo:** [Extração e estruturação](./services/extraction-service/README.md)
@@ -327,15 +336,14 @@ Cada documento indexado pode conter informações como:
 | **Classificação** | Curso | Contextualiza a questão conforme o curso de origem. |
 | **Classificação** | Ano | Permite filtros temporais e análises históricas. |
 | **Classificação** | Competências | Relaciona a questão às competências avaliadas. |
-| **Conteúdo estruturado** | Fórmulas em LaTeX | Preserva expressões matemáticas de forma pesquisável e renderizável. |
-| **Conteúdo estruturado** | Tabelas em Markdown | Mantém dados tabulares de forma estruturada. |
-| **Conteúdo estruturado** | Diagramas em Mermaid | Representa fluxogramas e estruturas visuais de forma textual. |
-| **Proveniência** | Referência ao PDF original no MinIO | Garante rastreabilidade entre a questão indexada e o arquivo bruto. |
-| **Metadados** | Metadados de processamento | Registra informações como origem, versão do processador e timestamp. |
 
 ### Busca full-text em português
 
 O Elasticsearch atua como camada de busca distribuída da plataforma. Ele permite consultas full-text sobre enunciados, alternativas e conteúdos relacionados, com suporte a análise em português.
+
+<p align="center">
+  <img src="./docs/imagens/diagramas/fulltext.png">
+</p>
 
 As capacidades de busca incluem:
 
@@ -357,10 +365,6 @@ Dessa forma, uma busca por um conceito, tema, disciplina ou palavra-chave conseg
 A indexação é tratada como um processo evolutivo. Quando o modelo de dados, o analisador ou a estratégia de extração é alterado, novos índices podem ser criados e validados antes de substituírem os índices anteriores.
 
 O uso de aliases permite trocar a versão ativa do índice sem interromper o `search-service`, reduzindo o impacto de reindexações e facilitando rollback em caso de inconsistências.
-
-<p align="center">
-  <img src="./docs/imagens/diagramas/indexing.png">
-</p>
 
 > **Anexo:** [Indexação e Elasticsearch](./services/indexing-service/README.md)
 
@@ -406,6 +410,10 @@ A invalidação é aplicada quando:
 
 ---
 
+<p align="center">
+  <img src="./docs/imagens/test/redis.png" alt="Fluxo de Exportação e Processamento Assíncrono do Professor">
+</p>
+
 ### Processamento Assíncrono e Exportação (Visão do Professor)
 
 Para rotinas mais pesadas, como a geração e o download de arquivos PDF de simulados, o sistema adota um fluxo assíncrono acionado via broker de mensagens. O estado da exportação é mantido no Redis enquanto o worker processa os dados e armazena o artefato final no MinIO.
@@ -442,6 +450,10 @@ A plataforma utiliza perfis funcionais para controlar o acesso às funcionalidad
 | `PROFESSOR` | Acesso ampliado a gabaritos, metadados, painéis e exportações autorizadas. |
 
 A autorização é aplicada tanto na camada de API quanto na lógica de negócio, impedindo que um usuário acesse recursos fora do escopo do seu perfil.
+
+<p align="center">
+  <img src="./docs/imagens/test/ldap.png">
+</p>
 
 ### Kerberos, SASL e GSSAPI
 
@@ -482,10 +494,6 @@ A estrutura de contêineres do AcademicPass segue os seguintes princípios:
 | **Menor superfície de ataque** | As imagens devem ser mínimas, baseadas em fontes confiáveis e executadas sem privilégios desnecessários. |
 
 Cada contêiner deve ter uma única preocupação bem definida. Essa separação facilita escalabilidade horizontal, depuração, manutenção e reutilização dos componentes.
-
-<p align="center">
-  <img src="./docs/imagens/diagramas/observability.png">
-</p>
 
 ### Health Checks e Ordem de Inicialização
 
@@ -541,7 +549,7 @@ Essa preparação amplia as possibilidades de implantação da plataforma sem su
 
 > **Anexo:** [CI/CD e esteira de entrega](./docs/ci-cd/overview.md)
 
-# 📈 Observabilidade e Validação Operacional
+# 📈 Observabilidade
 
 A observabilidade da plataforma é construída para permitir acompanhar não apenas se os serviços estão disponíveis, mas também como o pipeline está se comportando em cada etapa.
 
@@ -568,26 +576,7 @@ Cada microsserviço expõe health checks que permitem verificar sua disponibilid
 
 Um health check deve refletir não apenas se o processo está em execução, mas também se o serviço consegue acessar seus componentes essenciais, como Kafka, Elasticsearch, Redis, MinIO ou LDAP.
 
-### Logs estruturados
-
-Os logs são estruturados para permitir busca, filtragem e correlação entre serviços.
-
-Cada registro operacional deve incluir, quando aplicável:
-
-- Serviço responsável;
-- Nível de log;
-- Timestamp;
-- `correlation_id`;
-- Identificador do documento ou questão;
-- Etapa do pipeline;
-- Mensagem técnica;
-- Contexto de erro, quando aplicável.
-
 Dessa forma, é possível acompanhar a jornada de um documento desde a ingestão até a indexação, identificando onde ocorreram falhas ou gargalos.
-
-<p align="center">
-  <img src="./docs/imagens/diagramas/observability.png">
-</p>
 
 > **Anexo:** [Observabilidade e monitoramento](./docs/observability/overview.md)
 
@@ -626,7 +615,9 @@ A validação do AcademicPass não se limita ao teste unitário de funções iso
 
 # Conclusão
 
-Será escrita no final.
+O AcademicPass demonstra a aplicação de conceitos de Big Data e sistemas distribuídos no processamento e na organização de documentos do ENADE. A plataforma reúne tecnologias de mensageria, processamento de documentos, indexação e recuperação de informações, oferecendo uma base para pesquisas acadêmicas mais estruturadas e interdisciplinares.
+
+O projeto também evidencia os desafios de integrar diferentes serviços, lidar com documentos heterogêneos e construir uma arquitetura escalável e modular
 
 ---
 
