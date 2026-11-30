@@ -3,31 +3,40 @@ import authApi from "../api/authApi";
 
 const TOKEN_STORAGE_KEY = "access_token";
 
-// Extrai o token considerando possíveis formatos de resposta da API.
 function extractToken(response) {
   return (
+    response?.token ||
     response?.access_token ||
     response?.accessToken ||
-    response?.token ||
+    response?.data?.token ||
     response?.data?.access_token ||
     response?.data?.accessToken ||
-    response?.data?.token ||
     null
   );
 }
 
-// Extrai os dados do usuário da resposta de autenticação.
 function extractUser(response) {
-  return (
+  const user =
     response?.user ||
     response?.usuario ||
     response?.data?.user ||
-    response?.data?.usuario ||
-    null
-  );
+    response?.data?.usuario;
+
+  if (user) {
+    return user;
+  }
+
+  if (response?.username || response?.role) {
+    return {
+      username: response.username,
+      role: response.role,
+      expiresAt: response.expiresAt,
+    };
+  }
+
+  return null;
 }
 
-// Obtém o perfil associado ao usuário autenticado.
 function extractProfile(user) {
   return (
     user?.profile ||
@@ -38,7 +47,6 @@ function extractProfile(user) {
   );
 }
 
-// Persiste o token para utilização pelo gatewayClient.
 function saveToken(token) {
   if (token) {
     localStorage.setItem(TOKEN_STORAGE_KEY, token);
@@ -73,6 +81,12 @@ const useAuthStore = create((set, get) => ({
         );
       }
 
+      if (!user) {
+        throw new Error(
+          "A resposta de autenticação não contém os dados do usuário."
+        );
+      }
+
       saveToken(token);
 
       set({
@@ -102,7 +116,10 @@ const useAuthStore = create((set, get) => ({
   },
 
   logout: async () => {
-    set({ isLoading: true, error: null });
+    set({
+      isLoading: true,
+      error: null,
+    });
 
     try {
       await authApi.logout();
@@ -128,12 +145,14 @@ const useAuthStore = create((set, get) => ({
 
     try {
       const response = await authApi.getSession();
-      const user = extractUser(response) || response?.data || response?.user || null;
-      const token =
-        extractToken(response) || get().token;
+
+      const user = extractUser(response);
+      const token = extractToken(response) || get().token;
 
       if (!user) {
-        throw new Error("Não foi possível recuperar os dados da sessão.");
+        throw new Error(
+          "Não foi possível recuperar os dados da sessão."
+        );
       }
 
       if (token) {

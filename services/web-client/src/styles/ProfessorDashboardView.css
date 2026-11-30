@@ -1,0 +1,1066 @@
+.professor-dashboard {
+  --professor-primary: #1769aa;
+  --professor-primary-dark: #10558d;
+  --professor-primary-soft: #edf5fc;
+  --professor-navy: #142b45;
+  --professor-text: #34465a;
+  --professor-muted: #7b8999;
+  --professor-border: #e5ebf1;
+  --professor-background: #f5f7fa;
+  --professor-surface: #ffffff;
+  --professor-green: #18845c;
+  --professor-green-soft: #edf8f2;
+  --professor-purple: #7258b8;
+  --professor-purple-soft: #f2effb;
+
+  min-height: 100vh;
+  background: var(--professor-background);
+  color: var(--professor-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+
+.professor-header {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  border-bottom: 1px solid var(--professor-border);
+  background: var(--professor-surface);
+}
+
+.professor-header__container {
+  width: min(1240px, calc(100% - 64px));
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.professor-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: default;
+  user-select: none;
+}
+
+.professor-brand__symbol {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #247fbe, #14558e);
+  box-shadow: 0 4px 10px rgba(23, 105, 170, 0.17);
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.professor-brand__information {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.professor-brand__information strong {
+  color: var(--professor-navy);
+  font-size: 17px;
+  font-weight: 780;
+  letter-spacing: -0.45px;
+}
+
+.professor-brand__information small {
+  color: var(--professor-muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* User information */
+
+.professor-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+}
+
+.professor-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.professor-user__avatar {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d9e8f5;
+  border-radius: 50%;
+  background: var(--professor-primary-soft);
+  color: var(--professor-primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.professor-user__information {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.professor-user__information strong {
+  max-width: 190px;
+  overflow: hidden;
+  color: var(--professor-navy);
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.professor-user__information small {
+  color: var(--professor-muted);
+  font-size: 10px;
+}
+
+.professor-header__divider {
+  width: 1px;
+  height: 30px;
+  background: var(--professor-border);
+}
+
+.professor-logout {
+  min-height: 37px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #69798a;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.professor-logout:hover {
+  border-color: #f0dada;
+  background: #fff6f6;
+  color: #b8444c;
+}
+
+.professor-logout span {
+  font-size: 15px;
+}
+
+/* Main layout */
+
+.professor-main {
+  width: min(1160px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 42px 0 28px;
+}
+
+/* Welcome section */
+
+.professor-welcome {
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 38px 46px;
+  border: 1px solid #1b4267;
+  border-radius: 15px;
+  background:
+    radial-gradient(
+      circle at 82% 45%,
+      rgba(72, 139, 192, 0.23),
+      transparent 31%
+    ),
+    linear-gradient(115deg, #122b46 0%, #173d60 65%, #1a4c74 100%);
+  box-shadow: 0 9px 25px rgba(20, 43, 69, 0.11);
+}
+
+.professor-welcome__content {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
+}
+
+.professor-welcome__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  color: #b9d8f0;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.professor-welcome__status {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #65d6a5;
+  box-shadow: 0 0 0 4px rgba(101, 214, 165, 0.13);
+}
+
+.professor-welcome h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(27px, 3.5vw, 36px);
+  font-weight: 760;
+  letter-spacing: -1.25px;
+  line-height: 1.24;
+}
+
+.professor-welcome h1 span {
+  color: #b9d8f0;
+  font-weight: 560;
+}
+
+.professor-welcome__content > p {
+  max-width: 550px;
+  margin: 15px 0 0;
+  color: #c3d3e1;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Decorative welcome element */
+
+.professor-welcome__decoration {
+  position: absolute;
+  top: 50%;
+  right: 65px;
+  width: 215px;
+  height: 215px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(190, 219, 241, 0.12);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.professor-welcome__decoration::before,
+.professor-welcome__decoration::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(190, 219, 241, 0.12);
+  border-radius: 50%;
+}
+
+.professor-welcome__decoration::before {
+  inset: 17px;
+}
+
+.professor-welcome__decoration::after {
+  inset: -18px;
+}
+
+.professor-welcome__decoration-inner {
+  width: 130px;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(190, 219, 241, 0.22);
+  border-radius: 29px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.025)
+  );
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+  transform: rotate(-8deg);
+}
+
+.professor-welcome__decoration-letter {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 76px;
+  font-weight: 800;
+  letter-spacing: -7px;
+  line-height: 1;
+}
+
+.professor-welcome__decoration-caption {
+  color: #b9d8f0;
+  font-size: 7px;
+  font-weight: 750;
+  letter-spacing: 1.6px;
+}
+
+/* Metrics */
+
+.professor-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 23px;
+}
+
+.professor-metric {
+  min-width: 0;
+  min-height: 145px;
+  padding: 20px 22px;
+  border: 1px solid var(--professor-border);
+  border-radius: 11px;
+  background: var(--professor-surface);
+  box-shadow: 0 3px 12px rgba(20, 43, 69, 0.025);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.professor-metric:hover {
+  border-color: #d1dfeb;
+  box-shadow: 0 5px 16px rgba(20, 43, 69, 0.05);
+}
+
+.professor-metric__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.professor-metric__label {
+  color: #68798b;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.professor-metric__icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.professor-metric__icon--blue {
+  background: var(--professor-primary-soft);
+  color: var(--professor-primary);
+}
+
+.professor-metric__icon--green {
+  background: var(--professor-green-soft);
+  color: var(--professor-green);
+}
+
+.professor-metric__icon--purple {
+  background: var(--professor-purple-soft);
+  color: var(--professor-purple);
+}
+
+.professor-metric__value {
+  display: block;
+  margin-top: 13px;
+  color: var(--professor-navy);
+  font-size: 29px;
+  font-weight: 780;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.professor-metric__value--text {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+}
+
+.professor-metric__description {
+  display: block;
+  margin-top: 7px;
+  color: #8a97a5;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Shared section heading */
+
+.professor-section-heading {
+  margin-bottom: 19px;
+}
+
+.professor-section-heading__eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--professor-primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.professor-section-heading h2,
+.professor-recent__header h2 {
+  margin: 0;
+  color: var(--professor-navy);
+  font-size: 19px;
+  font-weight: 760;
+  letter-spacing: -0.55px;
+}
+
+.professor-section-heading p,
+.professor-recent__header p {
+  margin: 7px 0 0;
+  color: var(--professor-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Workspace */
+
+.professor-workspace {
+  margin-top: 42px;
+}
+
+.professor-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.professor-tool {
+  min-width: 0;
+  min-height: 238px;
+  display: flex;
+  flex-direction: column;
+  padding: 21px;
+  border: 1px solid var(--professor-border);
+  border-radius: 11px;
+  background: var(--professor-surface);
+  box-shadow: 0 3px 12px rgba(20, 43, 69, 0.025);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.professor-tool:hover {
+  border-color: #d0deeb;
+  box-shadow: 0 8px 20px rgba(20, 43, 69, 0.055);
+  transform: translateY(-3px);
+}
+
+.professor-tool--featured {
+  border-color: #d3e4f2;
+  background: linear-gradient(155deg, #ffffff 0%, #f7fbff 100%);
+}
+
+.professor-tool__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.professor-tool__icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--professor-primary-soft);
+  color: var(--professor-primary);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.professor-tool__icon--green {
+  background: var(--professor-green-soft);
+  color: var(--professor-green);
+}
+
+.professor-tool__icon--purple {
+  background: var(--professor-purple-soft);
+  color: var(--professor-purple);
+}
+
+.professor-tool__category {
+  color: #98a4b0;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.professor-tool__content {
+  flex: 1;
+  padding-top: 22px;
+}
+
+.professor-tool__content h3 {
+  margin: 0;
+  color: var(--professor-navy);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.25px;
+}
+
+.professor-tool__content p {
+  margin: 9px 0 0;
+  color: var(--professor-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.professor-tool__action {
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 21px;
+  padding: 0 12px;
+  border: 1px solid var(--professor-border);
+  border-radius: 7px;
+  background: #ffffff;
+  color: #496176;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.professor-tool__action span {
+  color: var(--professor-primary);
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.professor-tool__action:hover {
+  border-color: var(--professor-primary);
+  background: var(--professor-primary);
+  color: #ffffff;
+}
+
+.professor-tool__action:hover span {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Recent selections */
+
+.professor-recent {
+  margin-top: 43px;
+  padding: 25px;
+  border: 1px solid var(--professor-border);
+  border-radius: 12px;
+  background: var(--professor-surface);
+  box-shadow: 0 3px 12px rgba(20, 43, 69, 0.025);
+}
+
+.professor-recent__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 21px;
+}
+
+.professor-recent__all {
+  min-height: 36px;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 11px;
+  border: 1px solid var(--professor-border);
+  border-radius: 7px;
+  background: #ffffff;
+  color: #526b81;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.professor-recent__all span {
+  color: var(--professor-primary);
+  font-size: 15px;
+}
+
+.professor-recent__all:hover {
+  border-color: #c5d8e8;
+  background: var(--professor-primary-soft);
+  color: var(--professor-primary);
+}
+
+/* Recent loading state */
+
+.professor-recent__state {
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: var(--professor-muted);
+}
+
+.professor-recent__state p {
+  margin: 0;
+  font-size: 11px;
+}
+
+.professor-loading-spinner {
+  width: 27px;
+  height: 27px;
+  border: 2px solid #dceaf5;
+  border-top-color: var(--professor-primary);
+  border-radius: 50%;
+  animation: professor-spin 0.75s linear infinite;
+}
+
+@keyframes professor-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Empty state */
+
+.professor-recent__empty {
+  min-height: 215px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 18px;
+  border: 1px dashed #dce5ee;
+  border-radius: 9px;
+  background: #fbfcfe;
+  text-align: center;
+}
+
+.professor-recent__empty-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 13px;
+  border-radius: 12px;
+  background: var(--professor-primary-soft);
+  color: var(--professor-primary);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.professor-recent__empty h3 {
+  margin: 0;
+  color: var(--professor-navy);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.professor-recent__empty p {
+  max-width: 390px;
+  margin: 8px 0 17px;
+  color: var(--professor-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.professor-recent__empty button {
+  min-height: 37px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--professor-primary);
+  border-radius: 7px;
+  background: var(--professor-primary);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.professor-recent__empty button:hover {
+  border-color: var(--professor-primary-dark);
+  background: var(--professor-primary-dark);
+}
+
+.professor-recent__empty button span {
+  font-size: 15px;
+}
+
+/* Recent list */
+
+.professor-recent__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.professor-recent-item {
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 0;
+  border-top: 1px solid #edf1f5;
+}
+
+.professor-recent-item:first-child {
+  border-top: 0;
+}
+
+.professor-recent-item__number {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e1eaf2;
+  border-radius: 8px;
+  background: #f6f9fc;
+  color: #75899c;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.professor-recent-item__content {
+  min-width: 0;
+}
+
+.professor-recent-item__metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+}
+
+.professor-recent-item__metadata span {
+  color: var(--professor-primary);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.professor-recent-item__metadata span + span {
+  padding-left: 9px;
+  border-left: 1px solid #dce5ed;
+  color: #8a98a7;
+}
+
+.professor-recent-item__content h3 {
+  margin: 0;
+  color: var(--professor-navy);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.professor-recent-item__content p {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 720px;
+  margin: 6px 0 0;
+  color: #758496;
+  font-size: 10px;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.professor-recent-item__action {
+  min-height: 34px;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid var(--professor-border);
+  border-radius: 7px;
+  background: #ffffff;
+  color: #5a7186;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.professor-recent-item__action span {
+  color: var(--professor-primary);
+  font-size: 14px;
+}
+
+.professor-recent-item__action:hover:not(:disabled) {
+  border-color: #c2d7e9;
+  background: var(--professor-primary-soft);
+  color: var(--professor-primary);
+}
+
+.professor-recent-item__action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Footer */
+
+.professor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 29px;
+  padding: 21px 0 5px;
+  border-top: 1px solid var(--professor-border);
+}
+
+.professor-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.professor-footer__brand strong {
+  color: #53677a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.professor-footer__brand span,
+.professor-footer > span {
+  color: #96a2ae;
+  font-size: 9px;
+}
+
+/* Focus accessibility */
+
+.professor-dashboard button:focus-visible {
+  outline: 3px solid rgba(23, 105, 170, 0.25);
+  outline-offset: 3px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .professor-welcome {
+    padding: 34px;
+  }
+
+  .professor-welcome__decoration {
+    right: 20px;
+    opacity: 0.65;
+  }
+
+  .professor-welcome__content {
+    max-width: 570px;
+  }
+
+  .professor-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .professor-tool:last-child {
+    grid-column: 1 / -1;
+    min-height: 205px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .professor-header__container {
+    width: calc(100% - 32px);
+    min-height: 68px;
+    gap: 12px;
+  }
+
+  .professor-brand {
+    gap: 9px;
+  }
+
+  .professor-brand__symbol {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  .professor-brand__information strong {
+    font-size: 15px;
+  }
+
+  .professor-brand__information small {
+    font-size: 7px;
+    letter-spacing: 0.4px;
+  }
+
+  .professor-header__actions {
+    gap: 9px;
+  }
+
+  .professor-user {
+    gap: 0;
+  }
+
+  .professor-user__avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 10px;
+  }
+
+  .professor-user__information,
+  .professor-header__divider {
+    display: none;
+  }
+
+  .professor-logout {
+    min-height: 34px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .professor-main {
+    width: calc(100% - 32px);
+    padding-top: 25px;
+  }
+
+  .professor-welcome {
+    min-height: 250px;
+    padding: 27px 23px;
+    border-radius: 12px;
+  }
+
+  .professor-welcome__content {
+    max-width: 100%;
+  }
+
+  .professor-welcome__eyebrow {
+    margin-bottom: 15px;
+    font-size: 8px;
+  }
+
+  .professor-welcome h1 {
+    font-size: 27px;
+    letter-spacing: -0.9px;
+  }
+
+  .professor-welcome__content > p {
+    max-width: 100%;
+    font-size: 11px;
+  }
+
+  .professor-welcome__decoration {
+    right: -95px;
+    opacity: 0.18;
+  }
+
+  .professor-metrics {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin-top: 15px;
+  }
+
+  .professor-metric {
+    min-height: 120px;
+    padding: 17px 19px;
+  }
+
+  .professor-metric__value {
+    margin-top: 8px;
+    font-size: 26px;
+  }
+
+  .professor-workspace {
+    margin-top: 34px;
+  }
+
+  .professor-section-heading h2,
+  .professor-recent__header h2 {
+    font-size: 18px;
+  }
+
+  .professor-tools {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .professor-tool,
+  .professor-tool:last-child {
+    grid-column: auto;
+    min-height: 215px;
+    padding: 19px;
+  }
+
+  .professor-recent {
+    margin-top: 32px;
+    padding: 19px 16px;
+  }
+
+  .professor-recent__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .professor-recent__all {
+    width: 100%;
+  }
+
+  .professor-recent-item {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 11px;
+    padding: 16px 0;
+  }
+
+  .professor-recent-item__number {
+    width: 32px;
+    height: 32px;
+  }
+
+  .professor-recent-item__content p {
+    -webkit-line-clamp: 3;
+  }
+
+  .professor-recent-item__action {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 2px;
+  }
+
+  .professor-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .professor-dashboard *,
+  .professor-dashboard *::before,
+  .professor-dashboard *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -398,7 +398,13 @@ class IndexManager:
             expected_type = expected_definition.get("type")
             actual_type = actual_definition.get("type")
 
-            if expected_type != actual_type:
+            is_implicit_object = (
+                expected_type == "object"
+                and actual_type is None
+                and isinstance(actual_definition.get("properties"), Mapping)
+            )
+
+            if expected_type != actual_type and not is_implicit_object:
                 errors.append(
                     f"Tipo incompatível em {field_path}: "
                     f"esperado={expected_type}, encontrado={actual_type}"

@@ -9,7 +9,31 @@ export const searchApi = {
         params: this.normalizeFilters(filters),
       });
 
-      return response.data;
+      const questions = Array.isArray(response.data)
+        ? response.data
+        : [];
+
+      const totalResults = Number(
+        response.headers["x-total-count"] ?? questions.length
+      );
+
+      const currentPage = Number(
+        response.headers["x-page"] ?? filters.page ?? 0
+      );
+
+      const pageSize = Number(
+        response.headers["x-page-size"] ??
+          filters.size ??
+          filters.pageSize ??
+          20
+      );
+
+      return {
+        questions,
+        totalResults,
+        currentPage,
+        pageSize,
+      };
     } catch (error) {
       throw this.normalizeError(error);
     }
@@ -34,20 +58,27 @@ export const searchApi = {
   normalizeFilters(filters) {
     const normalized = {};
 
+    const filterMapping = {
+      query: "q",
+      size: "pageSize",
+    };
+
     Object.entries(filters).forEach(([key, value]) => {
       if (value === undefined || value === null || value === "") {
         return;
       }
 
+      const parameter = filterMapping[key] || key;
+
       if (Array.isArray(value)) {
         if (value.length > 0) {
-          normalized[key] = value;
+          normalized[parameter] = value;
         }
 
         return;
       }
 
-      normalized[key] = value;
+      normalized[parameter] = value;
     });
 
     return normalized;

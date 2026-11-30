@@ -10,6 +10,7 @@ import SearchView from "./views/SearchView.jsx";
 import QuestionDetailView from "./views/QuestionDetailView.jsx";
 import SelectionView from "./views/SelectionView.jsx";
 import ProfessorDashboardView from "./views/ProfessorDashboardView.jsx";
+import SimuladoView from "./views/SimuladoView.jsx";
 
 function App() {
   return (
@@ -42,6 +43,11 @@ function App() {
       <Route
         path="/professor/dashboard"
         element={<ProfessorDashboardView />}
+      />
+
+      <Route
+        path="/simulados"
+        element={<SimuladoView />}
       />
 
       <Route

@@ -17,4 +17,3 @@ elastic-transport>=8.15,<9.0
 
 # Métricas Prometheus
 prometheus-client>=0.21,<1.0
-```

@@ -18,7 +18,7 @@ const useSearchStore = create((set, get) => ({
   questions: [],
   totalResults: 0,
   currentPage: 0,
-  pageSize: 20,
+  pageSize: INITIAL_FILTERS.size,
 
   // Estado da operação
   isLoading: false,
@@ -59,23 +59,11 @@ const useSearchStore = create((set, get) => ({
       const { filters } = get();
       const response = await searchApi.searchQuestions(filters);
 
-      const questions =
-        response?.questions ||
-        response?.items ||
-        response?.results ||
-        [];
-
-      const totalResults =
-        response?.totalResults ??
-        response?.total ??
-        response?.count ??
-        questions.length;
-
       set({
-        questions,
-        totalResults,
-        currentPage: filters.page,
-        pageSize: filters.size,
+        questions: response.questions,
+        totalResults: response.totalResults,
+        currentPage: response.currentPage,
+        pageSize: response.pageSize,
         isLoading: false,
         error: null,
       });

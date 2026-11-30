@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useAuthStore from "../stores/authStore";
+import "../styles/LoginView.css";
 
 function LoginView() {
   const navigate = useNavigate();
@@ -34,26 +35,21 @@ function LoginView() {
     event.preventDefault();
 
     try {
-      const response = await login(credentials);
+      await login(credentials);
 
-      const user =
-        response?.user ||
-        response?.usuario ||
-        response?.data?.user ||
-        response?.data?.usuario;
+      const authenticatedProfile = useAuthStore.getState().profile;
 
-      const profile =
-        user?.profile ||
-        user?.role ||
-        user?.perfil ||
-        user?.roles?.[0];
-
-      if (profile === "PROFESSOR") {
+      if (authenticatedProfile === "PROFESSOR") {
         navigate("/professor/dashboard", { replace: true });
         return;
       }
 
-      navigate("/search", { replace: true });
+      if (authenticatedProfile === "STUDENT") {
+        navigate("/search", { replace: true });
+        return;
+      }
+
+      throw new Error("Perfil de usuário não reconhecido.");
     } catch {
       // O erro é apresentado pelo estado compartilhado do authStore.
     }
@@ -63,79 +59,90 @@ function LoginView() {
     <main className="login-page">
       <section className="login-container">
         <header className="login-header">
-          <h1>AcademicPass</h1>
-          <p>Plataforma de busca e organização de questões do ENADE</p>
-        </header>
-
-        <form className="login-form" onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="username">Usuário</label>
-
-            <input
-              id="username"
-              name="username"
-              type="text"
-              autoComplete="username"
-              placeholder="Informe seu usuário"
-              value={credentials.username}
-              onChange={handleChange}
-              required
-              disabled={isLoading}
-            />
+          <div className="login-brand">
+            <span className="login-brand-icon" aria-hidden="true">
+              A
+            </span>
+            <h1>CademicPass</h1>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="password">Senha</label>
+          <p className="login-subtitle">
+            Sua plataforma de preparação e pesquisa acadêmica.
+          </p>
+        </header>
 
-            <div className="password-field">
+        <div className="login-content">
+          <div className="login-welcome">
+            <h2>Bem-vindo</h2>
+            <p>Entre com suas credenciais para acessar a plataforma.</p>
+          </div>
+
+          <form className="login-form" onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="username">Usuário</label>
+
               <input
-                id="password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                autoComplete="current-password"
-                placeholder="Informe sua senha"
-                value={credentials.password}
+                id="username"
+                name="username"
+                type="text"
+                autoComplete="username"
+                placeholder="Informe seu usuário"
+                value={credentials.username}
                 onChange={handleChange}
                 required
                 disabled={isLoading}
               />
-
-              <button
-                type="button"
-                className="password-toggle"
-                onClick={() => setShowPassword((current) => !current)}
-                aria-label={
-                  showPassword ? "Ocultar senha" : "Mostrar senha"
-                }
-                disabled={isLoading}
-              >
-                {showPassword ? "Ocultar" : "Mostrar"}
-              </button>
             </div>
-          </div>
 
-          {error && (
-            <div className="login-error" role="alert">
-              {error}
+            <div className="form-group">
+              <label htmlFor="password">Senha</label>
+
+              <div className="password-field">
+                <input
+                  id="password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  placeholder="Informe sua senha"
+                  value={credentials.password}
+                  onChange={handleChange}
+                  required
+                  disabled={isLoading}
+                />
+
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword((current) => !current)}
+                  aria-label={
+                    showPassword ? "Ocultar senha" : "Mostrar senha"
+                  }
+                  disabled={isLoading}
+                >
+                  {showPassword ? "Ocultar" : "Mostrar"}
+                </button>
+              </div>
             </div>
-          )}
 
-          <button
-            type="submit"
-            className="login-submit"
-            disabled={
-              isLoading ||
-              !credentials.username.trim() ||
-              !credentials.password
-            }
-          >
-            {isLoading ? "Autenticando..." : "Entrar"}
-          </button>
-        </form>
+            {error && (
+              <div className="login-error" role="alert">
+                {error}
+              </div>
+            )}
 
-        <footer className="login-footer">
-          <p>AcademicPass — Plataforma acadêmica ENADE</p>
-        </footer>
+            <button
+              type="submit"
+              className="login-submit"
+              disabled={
+                isLoading ||
+                !credentials.username.trim() ||
+                !credentials.password
+              }
+            >
+              {isLoading ? "Autenticando..." : "Entrar"}
+            </button>
+          </form>
+        </div>
       </section>
     </main>
   );

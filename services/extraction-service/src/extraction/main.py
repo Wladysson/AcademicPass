@@ -199,16 +199,22 @@ class ExtractionApplication:
 
         self._structured_producer = QuestionStructuredProducer(
             bootstrap_servers=bootstrap_servers,
-            security_config=kafka_config,
+            security_protocol=security_protocol,
+            sasl_mechanism=sasl_mechanism,
+            sasl_username=sasl_username,
+            sasl_password=sasl_password,
         )
 
         self._error_producer = ExtractionErrorProducer(
             bootstrap_servers=bootstrap_servers,
-            security_config=kafka_config,
+            security_protocol=security_protocol,
+            sasl_mechanism=sasl_mechanism,
+            sasl_username=sasl_username,
+            sasl_password=sasl_password,
         )
 
         self._dead_letter = DeadLetterHandler(
-            error_producer=self._error_producer,
+            producer=self._error_producer,
         )
 
         logger.info(

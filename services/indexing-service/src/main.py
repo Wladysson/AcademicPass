@@ -282,13 +282,7 @@ class IndexingApplication:
             sasl_kerberos_service_name=(
                 KAFKA_KERBEROS_SERVICE_NAME or None
             ),
-            sasl_kerberos_principal=(
-                KAFKA_KERBEROS_PRINCIPAL or None
-            ),
-            sasl_kerberos_keytab=(
-                KAFKA_KERBEROS_KEYTAB or None
-            ),
-            poll_timeout=CONSUMER_POLL_TIMEOUT,
+            poll_timeout_seconds=CONSUMER_POLL_TIMEOUT,
         )
 
         self._consumer.registrar_handler(
